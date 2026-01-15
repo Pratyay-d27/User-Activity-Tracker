@@ -4,6 +4,8 @@ themeBtn.addEventListener("click", () => {
     document.body.classList.toggle("dark");
 });
 
+
+
 // State
 let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 let timers = {};
