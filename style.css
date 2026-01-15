@@ -1,0 +1,259 @@
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+}
+
+/* Body */
+body {
+    background: #f0f2f5;
+    transition: 0.5s;
+}
+
+body.dark {
+    background: #121212;
+    color: #f0f2f5;
+}
+
+/* Layout */
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #ff6a00, #ee0979);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.toggle-btn {
+    cursor: pointer;
+    padding: 10px 20px;
+    border-radius: 30px;
+    border: none;
+    background: #ee0979;
+    color: #fff;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.toggle-btn:hover {
+    transform: scale(1.1);
+    background: #ff6a00;
+}
+
+/* Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 25px;
+    padding: 25px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+body.dark .card {
+    background: #1e1e1e;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.card h2 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 1.2rem;
+    color: #555;
+}
+
+body.dark .card p {
+    color: #ccc;
+}
+
+/* Form */
+.form {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.form input {
+    padding: 12px 15px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    outline: none;
+    flex: 1;
+    transition: 0.3s;
+}
+
+.form input:focus {
+    border-color: #ee0979;
+}
+
+.form button {
+    padding: 12px 25px;
+    border-radius: 30px;
+    border: none;
+    background: linear-gradient(90deg, #ff6a00, #ee0979);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form button:hover {
+    transform: scale(1.05);
+}
+
+/* Tasks */
+.tasks {
+    list-style: none;
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 25px;
+}
+
+.tasks li {
+    background: #fff;
+    margin-bottom: 12px;
+    padding: 12px 18px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    cursor: grab;
+}
+
+body.dark .tasks li {
+    background: #2a2a2a;
+}
+
+.tasks li.active {
+    border: 2px solid #ff6a00;
+    animation: glow 1s ease infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 5px #ff6a00;
+    }
+    to {
+        box-shadow: 0 0 20px #ff6a00;
+    }
+}
+
+.tasks li:hover {
+    transform: scale(1.02);
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.15);
+}
+
+.tasks button {
+    border: none;
+    background: #ff4d6d;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.tasks button:hover {
+    background: #ff1a3c;
+    transform: scale(1.1);
+}
+
+/* Charts */
+#activityChart,
+#trendChart {
+    background: #fff;
+    border-radius: 25px;
+    padding: 25px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    margin-bottom: 25px;
+}
+
+body.dark #activityChart,
+body.dark #trendChart {
+    background: #1e1e1e;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Progress Bar */
+.progress-container {
+    background: #eee;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 10px;
+    height: 20px;
+}
+
+body.dark .progress-container {
+    background: #2a2a2a;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ee0979, #ff6a00);
+    text-align: center;
+    color: #fff;
+    font-weight: 600;
+    transition: width 0.5s ease;
+}
+
+/* Notification */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #ff6a00;
+    color: #fff;
+    padding: 15px 25px;
+    border-radius: 25px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    animation: slideIn 0.5s ease forwards;
+    z-index: 999;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}

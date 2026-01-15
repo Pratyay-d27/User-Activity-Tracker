@@ -1,0 +1,16 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor configs
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Node / tooling (future-proofing)
+node_modules/
+
+# Env
+.env
